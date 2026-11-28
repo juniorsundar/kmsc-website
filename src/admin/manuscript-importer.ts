@@ -151,7 +151,7 @@ export async function importManuscript(bytes: ArrayBuffer, { existingSlugs, toda
   const unedited = Object.entries(placeholders)
     .filter(([name, phrase]) => (name === 'keywords' ? keywords : text).includes(phrase))
     .map(([, phrase]) => phrase);
-  if (unedited.length) return { ok: false, reason: `This Word document still contains text from the Manuscript Template. Replace: "${unedited.join('", "')}".` };
+  if (unedited.length) return { ok: false, reason: `This Word document still contains text from the Manuscript Template. Replace: "${unedited.join('", "')}".${keywords.includes(placeholders.keywords) ? ' The keywords placeholder is in the document properties under Keywords (also called Tags), not necessarily in the visible text. Ask your AI to replace or remove it from the document properties, then save the Word document and try again.' : ''}` };
 
   return {
     ok: true,

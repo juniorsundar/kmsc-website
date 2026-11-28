@@ -195,6 +195,10 @@ test('a Manuscript whose Tags property is still the template placeholder is reje
   const bytes = await variant({ core: [['<cp:keywords>practice, leadership</cp:keywords>', '<cp:keywords>replace-this-with-your-topics</cp:keywords>']] });
   const result = await importManuscript(bytes);
   expect(result).toMatchObject({ ok: false, reason: expect.stringContaining('replace-this-with-your-topics') });
+  if (result.ok) throw new Error('Expected the manuscript to be rejected');
+  expect(result.reason).toContain('Keywords');
+  expect(result.reason).toContain('document properties');
+  expect(result.reason).toContain('replace or remove');
 });
 
 // ── Formatting: what survives from Word and what does not ───────────────
